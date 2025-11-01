@@ -1,0 +1,68 @@
+﻿@model List<Book_Store.Domain.Dto.ShowBookDto>
+@{
+    ViewData["Title"] = "Book Page";
+}
+@{
+    Layout = "_Layout";
+}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+    <head>
+        <title>همه کتاب ها</title>
+        <style>
+    .books {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px auto 80px auto;
+    width: 90%;
+    }
+
+    .book-card {
+    background-color: white;
+    border-radius: 12px;
+    width: 180px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+    }
+
+    /*  .book-card:hover {
+    transform: translateY(-4px);
+    } */
+
+    .image {
+    background-color: #e5e5e5;
+    height: 180px;
+    line-height: 180px;
+    border-radius: 8px;
+    color: #777;
+    margin-bottom: 10px;
+    }
+
+    .book-card img.image {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    }
+    </style>
+    </head>
+    <body>
+    <div class="books">
+        @foreach (var books in Model)
+        {
+            <div class="book-card">
+                <img src="@books.Image" alt="عکس آپلود نشد" class="image" />
+                <p class="namebook">@books.Name</p>
+                <p class="auther">@books.Auther</p>
+                <p class="numberofpage">@books.NumberOfPage</p>
+                <p class="price">@books.Price</p>
+            </div>
+        }
+    </div>
+    </body>
+    </html>

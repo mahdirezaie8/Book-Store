@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - کتابخانه آنلاین</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Vazirmatn", sans-serif;
+        }
+
+        .header {
+            background-color: white;
+            color: black;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            height: 50px;
+            gap: 20px;
+            padding-right: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+            .header div:hover {
+                color: blue;
+                cursor: pointer;
+            }
+
+        #header-login {
+            background-color: #0078ff;
+            color: black;
+            border-radius: 12px;
+            padding: 3px 6px;
+            font-weight: 600;
+            text-align: center;
+            line-height: normal;
+            margin-right: auto;
+            margin-left: 20px;
+            height:35px;
+        }
+
+        .footer {
+            background-color: slategray;
+            color: white;
+            height: 80px;
+            text-align: center;
+            line-height: 80px;
+            width: 100%;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div>صفحه اصلی</div>
+        <div>فروشگاه</div>
+        <div>دسته‌بندی‌ها</div>
+        <div>نوشتارها</div>
+        <div>درباره ما</div>
+        <div>تماس با ما</div>
+        <div id="header-login">ورود</div>
+    </div>
+
+    <main class="container mt-3">
+        @RenderBody()
+    </main>
+
+    <div class="footer">
+        <p>خانه کتاب | منبع آموزش و مطالعه</p>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

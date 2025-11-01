@@ -1,0 +1,8 @@
+﻿namespace Book_Store.Domain.Dto
+{
+    public class ShowCategoryDto
+    {
+        public int Id { get; set; }
+        public string Title { get; set; }
+    }
+}
