@@ -1,5 +1,6 @@
 using System.Diagnostics;
-using Book_Store.App.Servicies;
+using Book_Store._1.Domain.Contact.IServices;
+using Book_Store.Domain.Servicies;
 using Book_Store.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -13,7 +14,7 @@ namespace Book_Store.Controllers
         {
             _logger = logger;
         }
-        public BookService bookService=new BookService();
+         IBookService bookService=new BookService();
         [HttpGet]
         public IActionResult Index()
         {

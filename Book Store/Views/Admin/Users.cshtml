@@ -1,0 +1,166 @@
+﻿@model List<Book_Store._1.Domain.Dto.ShowUserDto>
+@{
+    ViewData["Title"] = "مدیریت کاربران";
+    Layout = "";
+}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f4f6fa;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+
+        h2 {
+            color: #4f46e5;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: center;
+            padding: 12px 10px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background-color: #eef2ff;
+            color: #4f46e5;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #f9fafb;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .btn-edit {
+            background-color: #3b82f6;
+            color: #fff;
+        }
+
+        .btn-delete {
+            background-color: #ef4444;
+            color: #fff;
+        }
+
+        .btn-toggle {
+            background-color: #10b981;
+            color: #fff;
+        }
+
+        .btn-inactive {
+            background-color: #6b7280;
+            color: #fff;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .no-users {
+            text-align: center;
+            color: #888;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h2>مدیریت کاربران 👥</h2>
+
+        @if (Model != null && Model.Any())
+        {
+            <table>
+                <thead>
+                    <tr>
+                        <th>شناسه</th>
+                        <th>نام</th>
+                        <th>نام کاربری</th>
+                        <th>نقش</th>
+                        <th>تاریخ ایجاد</th>
+                        <th>وضعیت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        <tr>
+                            <td>@user.Id</td>
+                            <td>@user.Name</td>
+                            <td>@user.Username</td>
+                            <td>@user.Role</td>
+                            <td>@user.CreateAt.ToString("yyyy/MM/dd")</td>
+                            <td>
+                                @if (user.IsActive)
+                                {
+                                    <span style="color: green;">فعال ✅</span>
+                                }
+                                else
+                                {
+                                    <span style="color: red;">غیرفعال ❌</span>
+                                }
+                            </td>
+                            <td>
+                               @*  <a asp-action="UpdateUser" asp-route-id="@user.Id" class="btn btn-edit">ویرایش</a> *@
+                                <form method="get" action="/Admin/UpdateUser" style="display:inline;">
+                                    <input type="hidden" name="id" value="@user.Id" />
+                                    <button type="submit" class="btn btn-edit">ویرایش</button>
+                                </form>
+                                <a href="/Admin/DeleteUser/@user.Id" class="btn btn-delete" onclick="return confirm('آیا مطمئن هستید؟')">حذف</a>
+
+                                @if (user.IsActive)
+                                {
+                                    <a href="/Admin/ToggleUser/@user.Id" class="btn btn-inactive">غیرفعال کن</a>
+                                }
+                                else
+                                {
+                                    <a href="/Admin/ToggleUser/@user.Id" class="btn btn-toggle">فعال کن</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="no-users">
+                هیچ کاربری یافت نشد 😔
+            </div>
+        }
+    </div>
+</body>
+</html>

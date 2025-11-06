@@ -1,0 +1,167 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "";
+}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            display: flex;
+            min-height: 100vh;
+            background-color: #f4f6fa;
+            color: #333;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #4f46e5, #6d28d9);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            position: fixed;
+            height: 100%;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+            top: 0;
+            right: 0;
+            z-index: 10;
+        }
+
+            .sidebar h2 {
+                text-align: center;
+                font-size: 22px;
+                margin-bottom: 30px;
+            }
+
+        .menu a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+        }
+
+            .menu a:hover,
+            .menu a.active {
+                background-color: rgba(255, 255, 255, 0.2);
+                transform: translateX(-5px);
+            }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-right: 260px;
+            padding: 30px;
+            overflow-y: auto;
+            width: calc(100% - 260px);
+        }
+
+        .header {
+            background-color: white;
+            border-radius: 12px;
+            padding: 15px 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+            .header h1 {
+                font-size: 20px;
+                color: #4f46e5;
+            }
+
+        .btn-logout {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+            .btn-logout:hover {
+                background-color: #dc2626;
+            }
+
+        /* ✅ Responsive section fixed */
+        @@media screen and (max-width: 768px) {
+            .sidebar
+
+        {
+            position: relative;
+            width: 100%;
+            height: auto;
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .menu {
+            display: flex;
+            gap: 10px;
+        }
+
+            .menu a {
+                margin-bottom: 0;
+                padding: 10px;
+            }
+
+        .main-content {
+            margin-right: 0;
+            width: 100%;
+        }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>مدیریت سایت</h2>
+        <div class="menu">
+            <a href="/Admin/Users" class="active">👥 مدیریت کاربران</a>
+            <a asp-controller="Category" asp-action="Home">📚 مدیریت دسته‌بندی‌ها</a>
+            <a asp-controller="Book" asp-action="Add">📚 ساختن کتاب</a>
+        </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="main-content">
+        <div class="header">
+            <h1>داشبورد ادمین</h1>
+            <button class="btn-logout" onclick="location.href='/Account/Login'">خروج</button>
+        </div>
+
+        <section>
+            <h2>خوش آمدید 🌟</h2>
+            <p>به پنل مدیریت سایت خوش آمدید. از منوی سمت راست می‌توانید کاربران یا دسته‌بندی‌ها را مدیریت کنید.</p>
+        </section>
+    </div>
+
+</body>
+</html>

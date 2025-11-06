@@ -1,0 +1,8 @@
+﻿namespace Book_Store.Domain.Dto
+{
+    public class LoginDto
+    {
+        public string Username { get; set; }
+        public string Password { get; set; }
+    }
+}

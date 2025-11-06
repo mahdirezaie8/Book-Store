@@ -1,10 +1,9 @@
-﻿@* @model Book_Store.Domain.Dto.ResultDto<List<Book_Store.Domain.Dto.ShowCategoryDto>> *@
-@model Book_Store.Domain.Dto.CreateBookDto
+﻿@model Book_Store.Domain.Dto.AddBookDto
 @{
     ViewData["Title"] = "Add Book Page";
 }
 @{
-    Layout = "_Layout";
+    Layout = "";
 }
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
@@ -41,9 +40,10 @@
         }
 
         .btn-submit {
-            padding: 12px 0;
-            font-size: 1.1rem;
-            font-weight: 600;
+            width: 180px;
+            padding: 10px 0;
+            font-size: 1rem;
+            border-radius: 10px;
         }
     </style>
 </head>
@@ -82,7 +82,7 @@
                     <label asp-for="CategorieID" class="form-label">دسته‌بندی</label>
                     <select class="form-select" id="CategorieID" name="CategorieID" required>
                         <option value="">انتخاب دسته...</option>
-                        @foreach (var cat in Model.Categories)
+                        @foreach (var cat in ViewBag.Categories)
                         {
                             <option value="@cat.Id">@cat.Title</option>
                         }
@@ -90,8 +90,8 @@
                 </div>
             </div>
 
-            <div class="mt-4">
-                <button type="submit" class="btn btn-primary w-100 btn-submit">ذخیره کتاب</button>
+            <div class=" mt-4 d-flex justify-content-start">
+                <button type="submit" class="btn btn-primary btn-submit small-btn">ذخیره کتاب</button>
             </div>
         </form>
     </div>
